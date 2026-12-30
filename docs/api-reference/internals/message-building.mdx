@@ -70,7 +70,7 @@ function extractUrlFromText(text: string): string | undefined
 
 **Returns** the URL, eg. https://google.com
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L151)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L198)</div>
 
 ### generateLinkPreviewIfRequired()
 
@@ -98,7 +98,7 @@ function generateLinkPreviewIfRequired(
 
 **Returns** the preview, or `undefined` if there is no link or it failed
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L161)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L208)</div>
 
 ### prepareWAMessageMedia()
 
@@ -121,7 +121,7 @@ function prepareWAMessageMedia(
 
 **Returns** the message content with the uploaded media
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L208)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L255)</div>
 
 ### prepareDisappearingMessageSettingContent()
 
@@ -139,7 +139,7 @@ function prepareDisappearingMessageSettingContent(
 
 **Returns** the message content
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L622)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L748)</div>
 
 ### generateForwardMessageContent()
 
@@ -165,7 +165,7 @@ function generateForwardMessageContent(
 
 **Throws** `Boom` 400 if the message has no content
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L782)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L908)</div>
 
 ### hasNonNullishProperty()
 
@@ -180,7 +180,13 @@ function hasNonNullishProperty<K extends PropertyKey>(
   | ExtractByKey<RequestPhoneNumber & ViewOnce & AssociableMessage, K>
   | ExtractByKey<RequestLocation & ViewOnce & AssociableMessage, K>
   | ExtractByKey<
-      { caption?: string; image: WAMediaUpload; jpegThumbnail?: string } & Mentionable &
+      {
+        annotations?: proto.IInteractiveAnnotation[]
+        caption?: string
+        image: WAMediaUpload
+        jpegThumbnail?: string
+        qrUrl?: string
+      } & Mentionable &
         Contextable &
         WithDimensions & { mimetype?: string } & Editable &
         AssociableMessage & { albumParentKey?: WAMessageKey } & ViewOnce,
@@ -188,7 +194,10 @@ function hasNonNullishProperty<K extends PropertyKey>(
     >
   | ExtractByKey<
       {
+        accessibilityLabel?: string
+        annotations?: proto.IInteractiveAnnotation[]
         caption?: string
+        gifAttribution?: proto.Message.VideoMessage.Attribution
         gifPlayback?: boolean
         jpegThumbnail?: string
         ptv?: boolean
@@ -213,7 +222,11 @@ function hasNonNullishProperty<K extends PropertyKey>(
     >
   | ExtractByKey<
       {
+        emojis?: string
+        isAiSticker?: boolean
         isAnimated?: boolean
+        isLottie?: boolean
+        premium?: number
         sound?: WAMediaUpload
         sticker: WAMediaUpload
       } & WithDimensions & { mimetype?: string } & Editable &
@@ -223,6 +236,7 @@ function hasNonNullishProperty<K extends PropertyKey>(
   | ExtractByKey<
       {
         caption?: string
+        contactVcard?: boolean
         document: WAMediaUpload
         fileName?: string
         jpegThumbnail?: string | Uint8Array
@@ -373,7 +387,7 @@ function hasNonNullishProperty<K extends PropertyKey>(
 
 **Returns** whether the field is set
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L828)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L954)</div>
 
 ### generateWAMessageContent()
 
@@ -396,7 +410,7 @@ function generateWAMessageContent(
 
 **Returns** the message content
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L893)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1019)</div>
 
 ### generateWAMessageFromContent()
 
@@ -424,7 +438,7 @@ function generateWAMessageFromContent(
 
 **Returns** the message, ready for `relayMessage()`
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1459)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1585)</div>
 
 ### generateWAMessage()
 
@@ -452,7 +466,7 @@ function generateWAMessage(
 
 **Returns** the message, ready for `relayMessage()`
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1610)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1736)</div>
 
 ### aggregateMessageKeysNotFromMe()
 
@@ -470,7 +484,7 @@ function aggregateMessageKeysNotFromMe(
 
 **Returns** one entry per chat and sender, with the message IDs
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L1999)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L2125)</div>
 
 ### assertMediaContent()
 
@@ -495,7 +509,7 @@ function assertMediaContent(
 
 **Throws** `Boom` 400 if there is none
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L2122)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/messages.ts#L2248)</div>
 
 ### buildNativeFlowButton()
 
@@ -1141,7 +1155,7 @@ function assertPublicHttpUrl(url: string): Promise<string>
 
 **Throws** `Boom` 400 if it isn't an `http` or `https` link, or 403 if an address isn't public
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/link-preview.ts#L88)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/link-preview.ts#L89)</div>
 
 ## Types
 
@@ -1244,7 +1258,7 @@ type MessageWithContextInfo =
   | 'messageHistoryNotice'
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L146)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L153)</div>
 
 ### GroupMetadataParticipants
 
@@ -1254,7 +1268,7 @@ Only the members of a group.
 type GroupMetadataParticipants = Pick<GroupMetadata, 'participants'>
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L893)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L920)</div>
 
 ### MessageGenerationOptionsFromContent
 
@@ -1280,7 +1294,7 @@ type MessageGenerationOptionsFromContent = MiscMessageGenerationOptions & {
   Your own LID. Names you when you reply to your own message in a chat that uses LIDs.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1040)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1067)</div>
 
 ### MediaGenerationOptions
 
@@ -1320,7 +1334,7 @@ Options for preparing a file to send.
   The font of a text status.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1067)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1094)</div>
 
 ### MessageContentGenerationOptions
 
@@ -1364,7 +1378,7 @@ type MessageContentGenerationOptions = MediaGenerationOptions & {
   The chat the message goes to.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1094)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1121)</div>
 
 ### MessageGenerationOptions
 
@@ -1375,7 +1389,7 @@ type MessageGenerationOptions = MessageContentGenerationOptions &
   MessageGenerationOptionsFromContent
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1105)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1132)</div>
 
 ### WAMessageCursor
 
@@ -1395,7 +1409,7 @@ type WAMessageCursor =
   The messages after this one.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1127)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1154)</div>
 
 ### MediaDecryptionKeyInfo
 
@@ -1413,7 +1427,7 @@ The keys that encrypt a file, made from its `mediaKey`.
   The key that signs the file.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1146)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1173)</div>
 
 ### WAMessageAssociationType
 

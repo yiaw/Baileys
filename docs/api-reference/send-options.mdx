@@ -106,7 +106,7 @@ type MiscMessageGenerationOptions = MinimalRelayOptions & {
   The time of the message. Defaults to now.
 </ResponseField>
 
-<div className="ref-links">[Send messages](/messaging/sending-messages) [Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L989)</div>
+<div className="ref-links">[Send messages](/messaging/sending-messages) [Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1016)</div>
 
 ### StatusAudience
 
@@ -120,7 +120,7 @@ The list a status was shared with, as its viewers see it. A list from `customLis
   The list's emoji. Viewers see a star without one.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L977)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1004)</div>
 
 ### MessageRelayOptions
 
@@ -183,7 +183,7 @@ type MessageRelayOptions = MinimalRelayOptions & {
   Use the cached device lists of the recipients. `false` asks WhatsApp for them. Defaults to `true`.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L905)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L932)</div>
 
 ### MinimalMessage
 
@@ -193,4 +193,4 @@ The parts of a message that place it in a chat: its key and time.
 type MinimalMessage = Pick<WAMessage, 'key' | 'messageTimestamp'>
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1156)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Message.ts#L1183)</div>

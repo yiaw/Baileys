@@ -304,7 +304,7 @@ function getNextPreKeysNode(
 
 **Returns** the stanza, and the two changes for the credentials
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/signal.ts#L391)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/signal.ts#L399)</div>
 
 ### addTransactionCapability()
 
@@ -334,7 +334,7 @@ function addTransactionCapability(
 
 **Returns** the key store with `transaction()` and `transactWith()`
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/auth-utils.ts#L540)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/auth-utils.ts#L561)</div>
 
 ### assertMeId()
 
@@ -352,7 +352,7 @@ function assertMeId(creds: AuthenticationCreds): string
 
 **Throws** `Boom` 401 if no phone is linked yet
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/auth-utils.ts#L951)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/auth-utils.ts#L972)</div>
 
 ### readTcToken()
 
@@ -391,7 +391,7 @@ function readTcToken(
 
 **Returns** the token, or `undefined` if there is none or it expired
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/tc-token-utils.ts#L295)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/tc-token-utils.ts#L302)</div>
 
 ### issueTcTokenIfNeeded()
 
@@ -417,7 +417,7 @@ function issueTcTokenIfNeeded(
   Gets errors
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/tc-token-utils.ts#L322)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Utils/tc-token-utils.ts#L329)</div>
 
 ### handleIdentityChange()
 
@@ -876,6 +876,27 @@ Has everything in [`SignalRepository`](/api-reference/internals/signal#signalrep
 
 <div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Signal.ts#L113)</div>
 
+### PendingHistoryMessage
+
+A notification of a history chunk, with what is needed to process the chunk again.
+
+```ts
+type PendingHistoryMessage = MinimalMessage & {
+  notification: Uint8Array
+  starts: number
+}
+```
+
+<ResponseField name="notification" type="Uint8Array" required>
+  The encoded `HistorySyncNotification`.
+</ResponseField>
+
+<ResponseField name="starts" type="number" required>
+  How many times the chunk was started.
+</ResponseField>
+
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Auth.ts#L90)</div>
+
 ### LidLayout
 
 Who still has records under a phone number. Baileys moves them when it uses them and knows the LID, whoever saved it:
@@ -901,7 +922,7 @@ all accounts of a database share the LIDs.
   If the account is closed then, the store deletes those keys, and the next message to each group makes a new one.
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Auth.ts#L300)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/Auth.ts#L310)</div>
 
 ### IdentityChangeResult
 

@@ -279,13 +279,14 @@ sock.uploadPreKeys(count?: number): Promise<void>
 
 ### uploadPreKeysToServerIfRequired
 
-Uploads one-time keys if the server is running low. Errors are logged, not thrown.
+Uploads one-time keys if the server is running low. Errors are logged, not thrown. After an upload that got no
+confirmation, it waits ten minutes or more before the next one.
 
 ```ts
 sock.uploadPreKeysToServerIfRequired(): Promise<void>
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L184)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L187)</div>
 
 ### digestKeyBundle
 
@@ -299,7 +300,7 @@ sock.digestKeyBundle(): Promise<void>
 
 **Throws** `Boom` with status 502 if the reply is incomplete. Nothing is uploaded then.
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L193)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L196)</div>
 
 ### rotateSignedPreKey
 
@@ -309,7 +310,7 @@ Replaces this device's signed key. Saves the new one through `creds.update`.
 sock.rotateSignedPreKey(): Promise<void>
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L196)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L199)</div>
 
 ### learnLIDMappings
 
@@ -323,7 +324,7 @@ sock.learnLIDMappings(pairs: LIDMapping[]): Promise<void>
   The pairs
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L203)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L206)</div>
 
 ### issuePrivacyTokens
 
@@ -343,7 +344,7 @@ sock.issuePrivacyTokens(jids: string[], timestamp?: number): Promise<BinaryNode>
 
 **Returns** WhatsApp's raw answer
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L212)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L215)</div>
 
 ### resetGroupSenderKeyMemory
 
@@ -357,7 +358,7 @@ sock.resetGroupSenderKeyMemory(jid: string): Promise<void>
   The group
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L219)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L222)</div>
 
 ### forgetGroupSenderKey
 
@@ -375,7 +376,7 @@ sock.forgetGroupSenderKey(groupJid: string, deviceJid: string): Promise<void>
   The device
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L227)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L230)</div>
 
 ### sendMessageAck
 
@@ -393,7 +394,7 @@ sock.sendMessageAck(node: BinaryNode, errorCode?: number): Promise<void>
   Why it couldn't be handled, if it couldn't
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L244)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L247)</div>
 
 ### sendRetryRequest
 
@@ -427,7 +428,7 @@ sock.sendRetryRequest(
 
 **Throws** `Boom` 428 if there is no connection when the request is ready to be sent, or if a connection ended in the meantime. At the retry limit there is no request to send, so that is not an error then
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L257)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L260)</div>
 
 ### sendPeerDataOperationMessage
 
@@ -447,7 +448,7 @@ sock.sendPeerDataOperationMessage(
 
 **Throws** `Boom` if you aren't logged in
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L271)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L274)</div>
 
 ### upsertMessage
 
@@ -465,7 +466,7 @@ sock.upsertMessage(msg: WAMessage, type: MessageUpsertType): Promise<void>
   `'notify'` for a new message, `'append'` for an older one
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L279)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L282)</div>
 
 ### upsertInboundMessage
 
@@ -487,7 +488,7 @@ sock.upsertInboundMessage(msg: WAMessage, type: MessageUpsertType): Promise<void
   `'notify'` for a new message, `'append'` for an older one
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L291)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L294)</div>
 
 ### appPatch
 
@@ -503,7 +504,7 @@ sock.appPatch(patchCreate: WAPatchCreate): Promise<void>
 
 **Throws** `Boom` 400 if the phone hasn't shared its app state key yet
 
-<div className="ref-links">[App state](/concepts/app-state) [Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L300)</div>
+<div className="ref-links">[App state](/concepts/app-state) [Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L303)</div>
 
 ### resyncAppState
 
@@ -525,7 +526,7 @@ sock.resyncAppState(
   counts or reporting deleted chats
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L309)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L312)</div>
 
 ### cleanDirtyBits
 
@@ -546,7 +547,7 @@ sock.cleanDirtyBits(
   When it changed, from the warning
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L317)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L320)</div>
 
 ### learnUsernames
 
@@ -560,7 +561,7 @@ sock.learnUsernames(updates: UsernameUpdate[]): void
   The usernames
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L324)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L327)</div>
 
 ### applySyncedOwnUsername
 
@@ -574,7 +575,7 @@ sock.applySyncedOwnUsername(username: string | null): Promise<void>
   The username, or `null` if it was removed
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L331)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L334)</div>
 
 ### updateServerTimeOffset
 
@@ -588,7 +589,7 @@ sock.updateServerTimeOffset(node: BinaryNode): void
   A stanza with the server's time in `t`
 </ResponseField>
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L338)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L341)</div>
 
 ### sendUnifiedSession
 
@@ -598,7 +599,7 @@ Sends the session ID WhatsApp Web sends when it comes online. Errors are logged,
 sock.sendUnifiedSession(): Promise<void>
 ```
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L341)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L344)</div>
 
 ### sendWAMBuffer
 
@@ -614,7 +615,7 @@ sock.sendWAMBuffer(wamBuffer: Buffer): Promise<BinaryNode>
 
 **Returns** WhatsApp's raw answer
 
-<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L352)</div>
+<div className="ref-links">[Source](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Types/WASocket/advanced.ts#L355)</div>
 
 ## Properties
 
